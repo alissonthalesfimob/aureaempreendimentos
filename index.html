@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Áurea Empreendimentos — Imóveis na Barra Olímpica</title>
+<meta name="description" content="Compra e venda de imóveis na Barra Olímpica e Barra da Tijuca com segurança, transparência e acompanhamento próximo.">
+<link rel="icon" href="assets/1e8cfaf3a870c5f45c94cfaaeb1eb005.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#3D3D42}a:hover{color:#D86A0C}
+@media (max-width:640px){.hdr{padding:10px 16px!important;gap:8px!important}.hdr img{height:44px!important}.nav{gap:14px!important;font-size:10px!important;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;width:100%;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.car{position:relative}.car>button{position:absolute;top:calc(clamp(260px,55vw,460px)/2 - 24px);z-index:2;background:rgba(255,255,255,.92)!important}.car>button:first-child{left:8px}.car>button:last-child{right:8px}}
+</style>
+
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+<div style="font-family: Montserrat, sans-serif; color: #1E1E22; background: #FFFFFF">
+
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,0.96); border-bottom: 1px solid #ECECEE">
+<div class="hdr" style="max-width: 1180px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#inicio" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #3D3D42">
+<img src="assets/1e8cfaf3a870c5f45c94cfaaeb1eb005.png" alt="Áurea Empreendimentos" style="height: 64px; width: auto; display: block">
+</a>
+<nav class="nav" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 11px; letter-spacing: 1.5px; font-weight: 500">
+<a href="#imoveis" style="text-decoration: none; color: #4E4E54">IMÓVEIS</a>
+<a href="#sobre" style="text-decoration: none; color: #4E4E54">SOBRE</a>
+<a href="#avaliar" style="text-decoration: none; color: #3D3D42; font-weight: 700">AVALIAR MEU IMÓVEL</a>
+<a href="#contato" style="text-decoration: none; color: #4E4E54">CONTATO</a>
+</nav>
+</div>
+</header>
+
+<section id="inicio" style="position: relative; height: clamp(540px, 85vh, 640px); background: #3D3D42; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden">
+<div style="position: absolute; inset: 0; background: #4A4A50; display: flex; align-items: flex-end; justify-content: flex-end; padding: 24px; box-sizing: border-box">
+
+</div>
+<div style="position: relative; max-width: 760px; padding: 0 24px; color: #FFFFFF">
+<p style="margin: 0 0 20px; font-size: 11px; letter-spacing: 4px; color: #F5A65B">BARRA OLÍMPICA · BARRA DA TIJUCA</p>
+<h1 style="margin: 0 0 24px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 8vw, 64px); line-height: 1.08">Seu próximo endereço, com quem conhece a Barra.</h1>
+<p style="margin: 0 auto 36px; max-width: 540px; font-size: 16px; line-height: 1.7; font-weight: 300; color: #E6E6E8">Compra e venda de imóveis com segurança, transparência e acompanhamento próximo em todas as etapas.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+<a href="#imoveis" style="padding: 16px 28px; background: #F07E1A; color: #1E1E22; text-decoration: none; font-size: 12px; letter-spacing: 2px; font-weight: 600; border-radius: 2px">VER IMÓVEIS</a>
+<a href="#avaliar" style="padding: 16px 28px; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-size: 12px; letter-spacing: 2px; font-weight: 600; border-radius: 2px">QUERO VENDER</a>
+</div>
+</div>
+</section>
+
+<section aria-label="Pesquisar imóveis" style="max-width: 1100px; margin: -56px auto 0; padding: 0 24px; position: relative; z-index: 2">
+<div style="background: #FFFFFF; border-radius: 4px; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; border: 1px solid #E4E4E7">
+<label style="flex: 2 1 260px; font-size: 11px; letter-spacing: 1.5px; font-weight: 600; color: #4E4E54">BUSCAR<input type="search" value="{{busca}}" onChange="{{setBusca}}" placeholder="Bairro, condomínio ou código" style="display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 14px; border: 1px solid #DDDDE0; font: inherit; font-size: 14px; letter-spacing: 0; font-weight: 400"></label>
+<label style="flex: 1 1 160px; font-size: 11px; letter-spacing: 1.5px; font-weight: 600; color: #4E4E54">TIPO<select value="{{tipo}}" onChange="{{setTipo}}" style="display: block; width: 100%; margin-top: 8px; padding: 14px; border: 1px solid #DDDDE0; font: inherit; font-size: 14px; letter-spacing: 0; font-weight: 400; background: #fff"><option value="todos">Todos</option><option value="Apartamento">Apartamento</option><option value="Cobertura">Cobertura</option><option value="Casa">Casa</option></select></label>
+<label style="flex: 1 1 140px; font-size: 11px; letter-spacing: 1.5px; font-weight: 600; color: #4E4E54">QUARTOS<select value="{{qsel}}" onChange="{{setQ}}" style="display: block; width: 100%; margin-top: 8px; padding: 14px; border: 1px solid #DDDDE0; font: inherit; font-size: 14px; letter-spacing: 0; font-weight: 400; background: #fff"><option value="todos">Todos</option><option value="2">2 quartos</option><option value="3">3 quartos</option><option value="4">4+ quartos</option></select></label>
+<a href="#imoveis" style="flex: 0 0 auto; padding: 16px 32px; background: #3D3D42; color: #FFFFFF; text-decoration: none; font-size: 12px; letter-spacing: 2px; font-weight: 600">PESQUISAR</a>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: clamp(56px, 10vw, 96px) 20px 72px">
+<p style="margin: 0 0 12px; text-align: center; font-size: 11px; letter-spacing: 4px; color: #B5550A">SELEÇÃO ÁUREA</p>
+<h2 style="margin: 0 0 48px; text-align: center; font-size: clamp(26px, 6vw, 38px); font-weight: 500; color: #3D3D42">Imóveis em destaque</h2>
+<div class="car" style="display: flex; align-items: center; gap: 16px">
+<button onClick="{{prev}}" aria-label="Imóvel anterior" style="width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1px solid #DDDDE0; background: #fff; cursor: pointer; font-size: 18px; color: #3D3D42">‹</button>
+<div style="flex: 1; min-width: 0">
+<div style="height: clamp(260px, 55vw, 460px); background: #ECECEE; border-radius: 4px; position: relative; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{destaque.foto}}" hint-placeholder-val="{{ true }}"><img src="{{destaque.foto}}" alt="{{destaque.titulo}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 4px"></sc-if><sc-if value="{{destaque.semFoto}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; letter-spacing: 2px; color: #6A6A70">FOTOS EM BREVE</span></sc-if>
+<button onClick="{{destaque.open}}" style="position: absolute; left: 20px; bottom: 20px; padding: 12px 20px; min-height: 44px; border: 0; cursor: pointer; background: #FFFFFF; font: inherit; font-size: 11px; letter-spacing: 1.5px; font-weight: 600; color: #3D3D42; border-radius: 22px">VER DETALHES ↗</button>
+</div>
+<h3 style="margin: 20px 0 8px; font-size: 20px; font-weight: 600">{{destaque.titulo}}</h3>
+<p style="margin: 0 0 8px; font-size: 13px; color: #5E5E64">{{destaque.ficha}}</p>
+<p style="margin: 0; font-size: 20px; font-weight: 700; color: #D86A0C">{{destaque.valor}}</p>
+</div>
+<button onClick="{{next}}" aria-label="Próximo imóvel" style="width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1px solid #DDDDE0; background: #fff; cursor: pointer; font-size: 18px; color: #3D3D42">›</button>
+</div>
+</section>
+
+<section aria-label="Imóveis por bairro" style="max-width: 1180px; margin: 0 auto; padding: 0 24px 88px">
+<h2 style="margin: 0 0 28px; text-align: center; font-size: 26px; font-weight: 500; color: #3D3D42">Imóveis por bairro</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{bairros}}" as="b" hint-placeholder-count="4">
+<button onClick="{{b.pick}}" style="height: 190px; border: 0; padding: 0; cursor: pointer; background: #4A4A50; color: #FFFFFF; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 4px">
+<span style="font-size: 11px; letter-spacing: 2px">IMÓVEIS À VENDA EM</span>
+<span style="font-size: 22px; letter-spacing: 2px; font-weight: 700; border-top: 1px solid #FFFFFF; border-bottom: 1px solid #FFFFFF; padding: 4px 8px">{{b.nome}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section id="imoveis" style="background: #F6F5F3; padding: clamp(56px, 10vw, 88px) 20px">
+<div style="max-width: 1180px; margin: 0 auto">
+<p style="margin: 0 0 12px; font-size: 11px; letter-spacing: 4px; color: #B5550A">CARTEIRA</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 36px">
+<h2 style="margin: 0; font-size: clamp(26px, 6vw, 34px); font-weight: 500; color: #3D3D42">Todos os imóveis</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{filtros}}" as="f" hint-placeholder-count="4">
+<button onClick="{{f.pick}}" style="{{f.estilo}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px">
+<sc-for list="{{lista}}" as="im" hint-placeholder-count="6">
+<button onClick="{{im.open}}" style="border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: none; color: inherit; background: #FFFFFF; border-radius: 4px; overflow: hidden; display: block; width: 100%">
+<sc-if value="{{im.foto}}" hint-placeholder-val="{{ true }}"><img src="{{im.foto}}" alt="{{im.titulo}}" style="width: 100%; height: 200px; object-fit: cover; display: block"></sc-if><sc-if value="{{im.semFoto}}" hint-placeholder-val="{{ false }}"><div style="height: 200px; background: #ECECEE; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 2px; color: #6A6A70">FOTOS EM BREVE</div></sc-if>
+<div style="padding: 20px; text-align: left">
+<p style="margin: 0 0 6px; font-size: 10px; letter-spacing: 2px; color: #B5550A">{{im.regiao}}</p>
+<h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 600; color: #1E1E22">{{im.titulo}}</h3>
+<p style="margin: 0 0 14px; font-size: 12px; color: #5E5E64">{{im.ficha}}</p>
+<p style="margin: 0; font-size: 17px; font-weight: 700; color: #D86A0C">{{im.valor}}</p>
+<p style="margin: 10px 0 0; font-size: 11px; letter-spacing: 1.5px; color: #6A6A70">{{im.nFotos}} · VER DETALHES ↗</p>
+</div>
+</button>
+</sc-for>
+</div>
+<p style="margin: 28px 0 0; font-size: 12px; color: #5E5E64">Localização exata informada no atendimento ou na visita.</p>
+</div>
+</section>
+
+<section aria-label="Serviços" style="background: #54545A; color: #FFFFFF; padding: 64px 24px">
+<div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
+<div><h3 style="margin: 0 0 12px; font-size: 22px; font-weight: 500">Imóvel sob encomenda</h3><p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #E6E6E8">Conte o que você procura e avisamos quando encontrarmos.</p><a href="https://wa.me/5521970204973?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20%C3%81urea%20a%20op%C3%A7%C3%A3o%20de%20im%C3%B3vel%20sob%20encomenda.%20Estou%20procurando%20um%20im%C3%B3vel%20e%20gostaria%20que%20voc%C3%AAs%20me%20ajudassem%20a%20encontrar." style="color: #FFFFFF; font-size: 13px; font-weight: 600; border-bottom: 2px solid #F07E1A; padding-bottom: 4px; text-decoration: none">Encomendar meu imóvel →</a></div>
+<div><h3 style="margin: 0 0 12px; font-size: 22px; font-weight: 500">Financiamento</h3><p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #E6E6E8">Ajudamos a simular e a encontrar a melhor condição de crédito.</p><a href="https://wa.me/5521970204973?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20%C3%81urea%20e%20gostaria%20de%20fazer%20uma%20simula%C3%A7%C3%A3o%20de%20financiamento%20imobili%C3%A1rio." style="color: #FFFFFF; font-size: 13px; font-weight: 600; border-bottom: 2px solid #F07E1A; padding-bottom: 4px; text-decoration: none">Fazer uma simulação →</a></div>
+<div><h3 style="margin: 0 0 12px; font-size: 22px; font-weight: 500">Cadastre seu imóvel</h3><p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #E6E6E8">Avaliamos sem custo e cuidamos da venda do começo ao fim.</p><a href="https://wa.me/5521970204973?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20%C3%81urea%20e%20gostaria%20de%20cadastrar%20meu%20im%C3%B3vel%20para%20venda." style="color: #FFFFFF; font-size: 13px; font-weight: 600; border-bottom: 2px solid #F07E1A; padding-bottom: 4px; text-decoration: none">Cadastrar meu imóvel →</a></div>
+</div>
+</section>
+
+<section id="sobre" style="background: #3D3D42; color: #FFFFFF; padding: clamp(64px, 12vw, 112px) 20px; text-align: center">
+<div style="max-width: 720px; margin: 0 auto">
+<p style="margin: 0 0 20px; font-size: 11px; letter-spacing: 4px; color: #F5A65B">NOSSA HISTÓRIA</p>
+<h2 style="margin: 0 0 28px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(30px, 7vw, 46px); line-height: 1.15">Um nome de família, um compromisso com a sua.</h2>
+<p style="margin: 0 0 18px; font-size: 15px; line-height: 1.8; font-weight: 300; color: #E6E6E8">A Áurea leva o nome da avó do nosso fundador, Robson Mendes. Nasceu na Barra Olímpica, onde moramos e trabalhamos, para cuidar de cada negociação como se fosse da nossa casa.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; font-weight: 300; color: #E6E6E8">Confiança, agilidade e simplicidade: você sabe em que etapa está, o que vem depois e com quem falar.</p>
+</div>
+</section>
+
+<section id="avaliar" style="max-width: 1180px; margin: 0 auto; padding: clamp(56px, 10vw, 96px) 20px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0">
+<p style="margin: 0 0 12px; font-size: 11px; letter-spacing: 4px; color: #B5550A">PARA PROPRIETÁRIOS</p>
+<h2 style="margin: 0 0 24px; font-size: clamp(26px, 6vw, 34px); font-weight: 500; color: #3D3D42; line-height: 1.2">Quer vender seu imóvel na Barra?</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; gap: 16px; align-items: center"><span style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #F07E1A; color: #1E1E22; font-family: Montserrat, sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3F3F44"><b>Avaliação gratuita</b>, com base em vendas reais da região.</p></div>
+<div style="display: flex; gap: 16px; align-items: center"><span style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #F07E1A; color: #1E1E22; font-family: Montserrat, sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3F3F44"><b>Fotos, vídeo e anúncios</b> direcionados para quem procura imóvel na Barra.</p></div>
+<div style="display: flex; gap: 16px; align-items: center"><span style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #F07E1A; color: #1E1E22; font-family: Montserrat, sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3F3F44"><b>Relatórios frequentes</b> e acompanhamento até a escritura.</p></div>
+</div>
+</div>
+<form style="flex: 1 1 380px; min-width: 0; background: #F6F5F3; padding: clamp(20px, 5vw, 36px); border-radius: 4px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+<label style="font-size: 12px; font-weight: 600; color: #3F3F44">Nome<input type="text" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 14px; border: 1px solid #DDDDE0; font: inherit; font-weight: 400"></label>
+<label style="font-size: 12px; font-weight: 600; color: #3F3F44">WhatsApp<input type="tel" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 14px; border: 1px solid #DDDDE0; font: inherit; font-weight: 400"></label>
+<label style="font-size: 12px; font-weight: 600; color: #3F3F44">Bairro e tipo do imóvel<input type="text" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 14px; border: 1px solid #DDDDE0; font: inherit; font-weight: 400"></label>
+<button type="button" style="margin-top: 8px; padding: 16px; background: #3D3D42; color: #FFFFFF; border: 0; font: inherit; font-size: 12px; letter-spacing: 2px; font-weight: 600; cursor: pointer">QUERO UMA AVALIAÇÃO</button>
+</form>
+</section>
+
+<footer id="contato" style="background: #2E2E33; color: #D8D8DC; padding: 64px 24px 40px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
+<div style="flex: 1 1 260px">
+<p style="margin: 0 0 12px; font-size: 13px; letter-spacing: 3px; color: #FFFFFF">ÁUREA EMPREENDIMENTOS</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.8">Av. Embaixador Abelardo Bueno, 3330<br>Flex Tower · Barra Olímpica · Rio de Janeiro</p>
+</div>
+<div style="flex: 1 1 200px; font-size: 13px; line-height: 1.8">
+<p style="margin: 0">Seg. a sex., 10h às 18h</p>
+<p style="margin: 0">WhatsApp (21) 97020-4973</p>
+<sc-if value="{{podeAdmin}}" hint-placeholder-val="{{ false }}"><button onClick="{{toggleAdmin}}" style="margin-top: 12px; padding: 8px 0; border: 0; background: transparent; color: #8A8A90; font: inherit; font-size: 11px; cursor: pointer; text-decoration: underline">{{adminLabel}}</button></sc-if>
+</div>
+</div>
+</footer>
+
+<a href="https://wa.me/5521970204973" aria-label="Falar no WhatsApp" style="position: fixed; right: 24px; bottom: 24px; width: 60px; height: 60px; border-radius: 50%; background: #3D3D42; display: flex; align-items: center; justify-content: center; z-index: 9">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+</a>
+<sc-if value="{{temModal}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Detalhes do imóvel" style="position: fixed; inset: 0; z-index: 20; background: rgba(20,20,24,0.92); overflow-y: auto; padding: 24px; box-sizing: border-box">
+<div style="max-width: 1000px; margin: 0 auto; color: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px">
+<div><p style="margin: 0 0 4px; font-size: 10px; letter-spacing: 2px; color: #F5A65B">{{modal.regiao}}</p><h3 style="margin: 0; font-size: 22px; font-weight: 600">{{modal.titulo}}</h3></div>
+<button onClick="{{fechar}}" aria-label="Fechar" style="width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; font-size: 22px; cursor: pointer">×</button>
+</div>
+<div style="position: relative; background: #000000; border-radius: 4px; height: 62vh; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{modal.foto}}" hint-placeholder-val="{{ true }}"><img src="{{modal.foto}}" alt="{{modal.titulo}}" style="max-width: 100%; max-height: 100%; object-fit: contain"></sc-if>
+<sc-if value="{{modal.semFoto}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; letter-spacing: 2px; color: #C8C8CC">FOTOS EM BREVE</span></sc-if>
+<button onClick="{{fPrev}}" aria-label="Foto anterior" style="position: absolute; left: 12px; top: 50%; margin-top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.9); color: #3D3D42; font-size: 22px; cursor: pointer">‹</button>
+<button onClick="{{fNext}}" aria-label="Próxima foto" style="position: absolute; right: 12px; top: 50%; margin-top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.9); color: #3D3D42; font-size: 22px; cursor: pointer">›</button>
+<span style="position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; background: rgba(0,0,0,0.6); font-size: 12px; border-radius: 12px">{{modal.cont}}</span>
+</div>
+<div style="display: flex; gap: 8px; overflow-x: auto; padding: 12px 0">
+<sc-for list="{{modal.thumbs}}" as="t" hint-placeholder-count="6"><img src="{{t.u}}" alt="" onClick="{{t.pick}}" style="{{t.estilo}}"></sc-for>
+</div>
+<sc-if value="{{admin}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFF4EA; color: #1E1E22; border-radius: 4px; padding: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<b style="font-size: 12px; letter-spacing: 1.5px; margin-right: 8px">ORGANIZAR FOTOS · foto {{modal.cont}}</b>
+<button onClick="{{mvE}}" style="padding: 10px 14px; min-height: 44px; border: 1px solid #3D3D42; background: #fff; cursor: pointer; font: inherit; font-size: 12px">← Mover para trás</button>
+<button onClick="{{mvD}}" style="padding: 10px 14px; min-height: 44px; border: 1px solid #3D3D42; background: #fff; cursor: pointer; font: inherit; font-size: 12px">Mover para frente →</button>
+<button onClick="{{capa}}" style="padding: 10px 14px; min-height: 44px; border: 0; background: #F07E1A; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700">Usar como capa</button>
+<button onClick="{{tirar}}" style="padding: 10px 14px; min-height: 44px; border: 1px solid #B3261E; color: #B3261E; background: #fff; cursor: pointer; font: inherit; font-size: 12px">Tirar do site</button>
+<button onClick="{{restaurar}}" style="padding: 10px 14px; min-height: 44px; border: 0; background: transparent; text-decoration: underline; cursor: pointer; font: inherit; font-size: 12px">Voltar à ordem original</button>
+<span style="font-size: 12px; color: #5E5E64">{{aviso}}</span>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 8px">
+<div><p style="margin: 0 0 6px; font-size: 14px; color: #E6E6E8">{{modal.ficha}}</p><p style="margin: 0; font-size: 26px; font-weight: 700; color: #F07E1A">{{modal.valor}}</p></div>
+<a href="{{modal.wa}}" style="padding: 16px 28px; background: #F07E1A; color: #1E1E22; text-decoration: none; font-size: 12px; letter-spacing: 2px; font-weight: 700; border-radius: 2px">QUERO SABER MAIS</a>
+</div>
+<div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.15); display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 2 1 360px; min-width: 0">
+<p style="margin: 0 0 10px; font-size: 11px; letter-spacing: 3px; color: #F5A65B">O IMÓVEL</p>
+<p style="margin: 0 0 20px; font-size: 15px; line-height: 1.7; color: #E6E6E8">{{modal.desc}}</p>
+<p style="margin: 0 0 10px; font-size: 11px; letter-spacing: 3px; color: #F5A65B">DESTAQUES</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 20px; margin-bottom: 20px">
+<sc-for list="{{modal.itens}}" as="it" hint-placeholder-count="4"><p style="margin: 0; font-size: 14px; color: #E6E6E8">— {{it.t}}</p></sc-for>
+</div>
+<sc-if value="{{modal.temLazer}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0 0 10px; font-size: 11px; letter-spacing: 3px; color: #F5A65B">LAZER DO CONDOMÍNIO</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px">
+<sc-for list="{{modal.lazer}}" as="lz" hint-placeholder-count="4"><span style="padding: 8px 14px; border: 1px solid rgba(255,255,255,0.3); border-radius: 18px; font-size: 13px">{{lz.t}}</span></sc-for>
+</div>
+</sc-if>
+<p style="margin: 0 0 10px; font-size: 11px; letter-spacing: 3px; color: #F5A65B">LOCALIZAÇÃO</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #E6E6E8">{{modal.local}} Localização exata informada no atendimento ou na visita.</p>
+</div>
+<div style="flex: 1 1 240px; min-width: 0; background: rgba(255,255,255,0.06); border-radius: 4px; padding: 20px; align-self: flex-start">
+<p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 3px; color: #F5A65B">VALOR DE VENDA</p>
+<p style="margin: 0 0 16px; font-size: 26px; font-weight: 700; color: #F07E1A">{{modal.valor}}</p>
+<sc-for list="{{modal.custos}}" as="c" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 14px"><span style="color: #C8C8CC">{{c.k}}</span><span style="font-weight: 600">{{c.v}}</span></div></sc-for>
+<a href="{{modal.wa}}" style="display: block; margin-top: 16px; padding: 16px; text-align: center; background: #F07E1A; color: #1E1E22; text-decoration: none; font-size: 12px; letter-spacing: 2px; font-weight: 700; border-radius: 2px">AGENDAR VISITA</a>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script>
+class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; }
+  setState(o){ Object.assign(this.state, typeof o === 'function' ? o(this.state) : o); scheduleRender(); }
+  forceUpdate(){ scheduleRender(); } }
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, q: 'todos', busca: '', tipo: 'todos', ord: {}, admin: false, aviso: '' }; this.db = null; }
+  componentDidMount() {
+    try {
+      if (window.claude && window.claude.use) {
+        window.claude.use('db').then((db) => {
+          if (!db) return;
+          this.db = db;
+          db.doc('config/acesso').set({ ultimo: Date.now() }).then(() => this.setState({ podeAdmin: true })).catch(() => {});
+          this.unsub = db.doc('config/fotos').onSnapshot((snap) => {
+            const d = snap && (typeof snap.data === 'function' ? snap.data() : snap.data);
+            if (d && d.ord) this.setState({ ord: d.ord });
+          });
+        }).catch(() => {});
+      }
+    } catch (e) {}
+  }
+  mover(ab, fi, d) {
+    const L = ab.fotos.slice(); const j = Math.max(0, Math.min(L.length - 1, fi + d)); if (j === fi) return;
+    const [u] = L.splice(fi, 1); L.splice(j, 0, u); this.setState({ f: j }); this.salvar(ab.cod, L);
+  }
+  tirar(ab, fi) { const L = ab.fotos.slice(); L.splice(fi, 1); if (!L.length) return; this.setState({ f: Math.max(0, fi - 1) }); this.salvar(ab.cod, L); }
+  salvar(cod, L) {
+    const ord = Object.assign({}, this.state.ord || {}); if (L) ord[cod] = L; else delete ord[cod];
+    this.setState({ ord, aviso: 'Salvando...' });
+    if (!this.db) { this.setState({ aviso: 'Não foi possível salvar: abra o site logado na sua conta.' }); return; }
+    this.db.doc('config/fotos').set({ ord }).then(() => this.setState({ aviso: 'Ordem salva para todos os visitantes.' })).catch(() => this.setState({ aviso: 'Sem permissão para salvar. Só o administrador pode alterar.' }));
+  }
+  componentWillUnmount() { try { this.unsub && this.unsub(); } catch (e) {} }
+  renderVals() {
+    const base = [
+      { titulo: 'Apartamento 3 quartos com 2 suítes', regiao: 'BARRA OLÍMPICA · AU01', ficha: '79 m² · 3 quartos · 1 vaga · 3º andar', desc: 'Apartamento de 79 m² no 3º andar, com 3 quartos, sendo 2 suítes, armários nos quartos e cozinha americana integrada à sala. A varanda curva se abre para a área verde e as piscinas do condomínio. A suíte principal tem varanda privativa.', itens: ['Cozinha americana com bancada em granito', 'Varanda curva com vista para a área verde e a piscina', 'Suíte principal com varanda', '2 suítes', 'Armários nos quartos', 'Vista de frente, sol da manhã'], lazer: ['Piscina', 'Academia', 'Espaço kids', 'Portaria 24h', 'Rua com acesso controlado'], custos: [['Condomínio', 'R$ 1.230/mês'], ['IPTU', 'R$ 211/mês'], ['Vagas', '1 vaga na escritura']], local: 'A poucos minutos do Parque Olímpico e da Farmasi Arena, com mercados e academias por perto. Região procurada também para locação por temporada.', rua: 'Rua Aroazes', valor: 'R$ 670.000', q: 3, tipo: 'Apartamento', fotos: ['assets/ec8604b0128d278d0d5ccc8d9d0674c3.jpg','assets/63f16013ce3c72143fcc6169cf490cc8.jpg','assets/8d96727ff20a58c722fb6589ae1f03f4.jpg','assets/3994dc034cda42c7c538c0b3f9da381a.jpg','assets/9c422706ce999dd7d835305ffb9ff0d6.jpg','assets/36fdcd3ca00d3bb2e28fa2b5c5142909.jpg','assets/1d875b191d0f07fc2a1eb7e824124d70.jpg','assets/d8103dbe72dad4664834d5e0d590724f.jpg','assets/0bf1e83014a060e126c16b7de2c8a077.jpg','assets/fec4f0dd85009b40620ea6cdf6905f79.jpg','assets/19087733cd7ceafc7381aaf72347d075.jpg','assets/ebf9619712278a1d0d2f4848c9aa5587.jpg','assets/9deedb113a3ddef40d19f98cb1b85c36.jpg','assets/b8c08481978fae416d49269a8406ced2.jpg','assets/6c45ce5a12e62d1eb7c8137b0e7011f9.jpg','assets/678cc6c2b7b6983c2ad520098263db3b.jpg','assets/02864b05fe9a3cc42abd36e230c27020.jpg','assets/c0037d2dea04017776bdd6d7ec3639e1.jpg','assets/c091032237f48ec90963ef269aa401fe.jpg','assets/534750b6ff1fc0aa5e8f4216b3d18d68.jpg','assets/60e95a31b40580dd6258482c57f3394e.jpg','assets/c56a050e372eb321b4a8a8cf18a1ac1f.jpg'] },
+      { titulo: 'Apartamento 3 quartos com suíte e varanda', regiao: 'BARRA OLÍMPICA · AU02', ficha: '68 m² · 3 quartos · 1 vaga', desc: 'Apartamento de 68 m² em andar baixo, com 3 quartos, sendo 1 suíte, 2 banheiros e varanda com vista para a piscina e as palmeiras do condomínio. Vendido mobiliado (porteira fechada), pronto para morar.', itens: ['Sala integrada com acesso à varanda', 'Varanda com vista para a piscina', 'Suíte', 'Cozinha com armários e bancada em granito', 'Área de serviço', 'Mobiliado (porteira fechada)'], lazer: ['Piscina', 'Academia', 'Playground', 'Área de convivência'], custos: [['Condomínio', 'R$ 1.319,57/mês'], ['IPTU', 'R$ 1.753,05/ano'], ['Vagas', '1 vaga']], local: 'Na Barra Olímpica, perto do Parque Olímpico e das principais vias da região.', rua: 'Rua Aroazes', valor: 'R$ 750.000', q: 3, tipo: 'Apartamento', fotos: ['assets/073deb5627060b222cc13785a1713232.jpg','assets/8d8a230a8b812e61663fbc15128f721d.jpg','assets/ddce64389de02a4386a44141739af0b9.jpg','assets/bfb1213ac782d7b7d8b58f0458c01d09.jpg','assets/f9bcaabec10aafc63d6a8ca2a1e8a8b1.jpg','assets/3b88e06f26ef59978636ac2bf3618151.jpg','assets/215d88c5d48ecb6d65ccc203f19a6358.jpg','assets/263f7cfcbac25ad86f012a9c8fba9d6f.jpg','assets/58d5383fe9de51e9a66572fdf9c5140f.jpg','assets/aa0d066d3f0c110fcb67785269319254.jpg','assets/4c4215560781929e43034af2081d260e.jpg','assets/89642011b7bb39b45b6207cfd4404fed.jpg','assets/e91ad4899dac9492b437fcdc5ec577c7.jpg','assets/947861c1fe2e0906e66376cadd2ed335.jpg','assets/b28210ebbc19052ff2c8ef217df993bc.jpg','assets/c88cfb88d5ae2018c8f8fafc736d1a89.jpg','assets/34ae9d2265e449f65c7348a96342d84d.jpg','assets/65af9ba0d82bfa7e35a23bf8a6d9df66.jpg','assets/decdc461ff610eb6b396681fd30c1cb2.jpg','assets/0c6a8d6628cb0f12ed6b84fa036448d5.jpg','assets/52f264c29b3bfa046bf920f791bd0bc2.jpg','assets/000c926762551fb3cbb14a428a468bfe.jpg','assets/739437b279a3b5b96853a99890da9889.jpg','assets/a4b34a439396c4aa7cacd3acbc4879f4.jpg','assets/413a668be8b5248c186859f2d43b5c87.jpg'] },
+      { titulo: 'Cobertura de 134 m²', regiao: 'BARRA OLÍMPICA · AU03', ficha: '134 m² · cobertura', desc: 'Cobertura de 134 m² na Barra Olímpica. Fotos e mais detalhes em breve: fale com a gente para agendar uma visita.', itens: ['134 m² de área'], lazer: [], custos: [['Condomínio', 'R$ 1.184,30/mês'], ['IPTU', 'R$ 346/mês']], local: 'Na Barra Olímpica, perto do Parque Olímpico.', rua: 'Rua Queirós', valor: 'R$ 1.160.000', q: 0, tipo: 'Cobertura' }
+    ];
+    base.forEach((x) => { x.cod = x.regiao.split('· ')[1]; const o = (this.state.ord || {})[x.cod]; if (o && o.length) { const ok = o.filter(u => (x.fotos || []).indexOf(u) >= 0); x.oculta = (x.fotos || []).filter(u => o.indexOf(u) < 0); x.fotos = ok; } });
+    base.forEach((x, k) => { x.fotos = x.fotos || []; x.foto = x.fotos[0] || ''; x.semFoto = !x.foto; x.nFotos = x.fotos.length ? x.fotos.length + ' fotos' : 'Fotos em breve'; x.open = () => this.setState({ ab: k, f: 0 }); });
+    const ab = this.state.ab == null ? null : base[this.state.ab];
+    const fi = ab ? this.state.f % Math.max(ab.fotos.length, 1) : 0;
+    const modal = ab ? { desc: ab.desc, local: ab.local, itens: ab.itens.map(t => ({ t })), lazer: ab.lazer.map(t => ({ t })), temLazer: ab.lazer.length > 0, custos: ab.custos.map(([k, v]) => ({ k, v })), titulo: ab.titulo, ficha: ab.ficha, valor: ab.valor, regiao: ab.regiao, foto: ab.fotos[fi] || '', semFoto: !ab.fotos.length, cont: ab.fotos.length ? (fi + 1) + ' / ' + ab.fotos.length : '', thumbs: ab.fotos.map((u, j) => ({ u, pick: () => this.setState({ f: j }), estilo: 'width: 84px; height: 64px; object-fit: cover; flex: none; cursor: pointer; border-radius: 3px; outline: ' + (j === fi ? '3px solid #F07E1A' : 'none') + '; opacity: ' + (j === fi ? '1' : '0.7') })), wa: 'https://wa.me/5521970204973?text=' + encodeURIComponent('Olá! Tenho interesse no imóvel da ' + ab.rua + ', código ' + ab.regiao.split('· ')[1] + ', ' + (ab.tipo === 'Cobertura' ? 'uma ' : 'um ') + ab.titulo + ' que vi no site da Áurea.') } : null;
+    const destaques = base;
+    const st = this.state;
+    const d = destaques[this.state.i % destaques.length];
+    const opts = [['todos','Todos'],[2,'2 quartos'],[3,'3 quartos'],[4,'4+ quartos']];
+    const filtros = opts.map(([v, l]) => {
+      const on = this.state.q === v;
+      return { label: l, pick: () => this.setState({ q: v }), estilo: 'padding: 12px 18px; min-height: 44px; border-radius: 22px; cursor: pointer; font: inherit; font-size: 12px; font-weight: 500; border: 1px solid ' + (on ? '#3D3D42' : '#D2D2D6') + '; background: ' + (on ? '#3D3D42' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#3F3F44') };
+    });
+    const s = this.state, termo = s.busca.trim().toLowerCase();
+    const lista = base.filter(x => (s.q === 'todos' || x.q === s.q) && (s.tipo === 'todos' || x.tipo === s.tipo) && (!termo || (x.titulo + ' ' + x.regiao + ' ' + x.tipo).toLowerCase().includes(termo)));
+    return {
+      destaque: d, filtros, lista, modal, temModal: !!modal,
+      admin: !!(this.state.podeAdmin && this.state.admin && ab && ab.fotos.length), aviso: this.state.aviso,
+      podeAdmin: !!this.state.podeAdmin, toggleAdmin: () => this.setState({ admin: !this.state.admin, aviso: '' }), adminLabel: this.state.admin ? 'Sair do modo administrador' : 'Área do administrador',
+      mvE: () => this.mover(ab, fi, -1), mvD: () => this.mover(ab, fi, 1), capa: () => this.mover(ab, fi, -fi), tirar: () => this.tirar(ab, fi), restaurar: () => this.salvar(ab.cod, null),
+      fechar: () => this.setState({ ab: null }),
+      fPrev: () => ab && this.setState({ f: (fi + ab.fotos.length - 1) % ab.fotos.length }),
+      fNext: () => ab && this.setState({ f: (fi + 1) % ab.fotos.length }),
+      busca: s.busca, tipo: s.tipo, qsel: String(s.q),
+      bairros: ['BARRA OLÍMPICA','BARRA DA TIJUCA','RECREIO','JACAREPAGUÁ'].map(n => ({ nome: n, pick: () => { this.setState({ busca: n.toLowerCase() }); const el = document.getElementById('imoveis'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } })),
+      setBusca: (e) => this.setState({ busca: e.target.value }),
+      setTipo: (e) => this.setState({ tipo: e.target.value }),
+      setQ: (e) => this.setState({ q: e.target.value === 'todos' ? 'todos' : Number(e.target.value) }),
+      prev: () => this.setState({ i: (this.state.i + destaques.length - 1) % destaques.length }),
+      next: () => this.setState({ i: this.state.i + 1 })
+    };
+  }
+}
+
+const TPL = document.getElementById('tpl');
+const ROOT = document.getElementById('root');
+const comp = new Component({});
+function look(scope, path){ path = path.trim(); if (path === 'true') return true; if (path === 'false') return false;
+  if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+  let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+const WHOLE = /^\s*\{\{([^}]+)\}\}\s*$/;
+function interp(str, scope){ return str.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(scope, p); return v == null ? '' : String(v); }); }
+const EVT = { onClick:'click', onChange:null, onInput:'input', onKeyDown:'keydown', onSubmit:'submit', onFocus:'focus', onBlur:'blur' };
+const SVGNS='http://www.w3.org/2000/svg';
+function build(node, scope, parent, svg){
+  if (node.nodeType === 3) { parent.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.tagName.toLowerCase();
+  if (tag === 'sc-if') { const m = (node.getAttribute('value')||'').match(WHOLE); if (m && look(scope, m[1])) for (const c of node.childNodes) build(c, scope, parent, svg); return; }
+  if (tag === 'sc-for') { const m = (node.getAttribute('list')||'').match(WHOLE); const as = node.getAttribute('as') || 'item';
+    const list = (m && look(scope, m[1])) || []; list.forEach((it, idx) => { const sc = Object.assign(Object.create(scope), { [as]: it, $index: idx }); for (const c of node.childNodes) build(c, sc, parent, svg); }); return; }
+  const isSvg = svg || tag === 'svg'; const el = isSvg ? document.createElementNS(SVGNS, node.tagName) : document.createElement(tag);
+  for (const a of node.attributes) {
+    const name = a.name, val = a.value; if (name.startsWith('hint-')) continue;
+    const key = Object.keys(EVT).find(k => k.toLowerCase() === name);
+    if (key) { const m = val.match(WHOLE); const fn = m && look(scope, m[1]); if (typeof fn === 'function') {
+        let ev = EVT[key]; if (ev === null) ev = (tag === 'select' || node.getAttribute('type') === 'checkbox') ? 'change' : 'input';
+        el.addEventListener(ev, fn); } continue; }
+    const m = val.match(WHOLE);
+    if (m && name === 'value') { const v = look(scope, m[1]); el.setAttribute('data-dcval', v == null ? '' : String(v)); continue; }
+    el.setAttribute(name === 'classname' ? 'class' : name, m ? (look(scope, m[1]) ?? '') : interp(val, scope));
+  }
+  for (const c of node.childNodes) build(c, scope, el, isSvg);
+  parent.appendChild(el);
+  if (el.hasAttribute('data-dcval')) { el.value = el.getAttribute('data-dcval'); el.removeAttribute('data-dcval'); }
+}
+let pending = false;
+function scheduleRender(){ if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; render(); }); }
+function sig(el){ return el && el.tagName ? el.tagName + '|' + (el.getAttribute('placeholder')||'') + '|' + (el.getAttribute('aria-label')||'') + '|' + (el.getAttribute('type')||'') : null; }
+function render(){
+  const act = document.activeElement, s = sig(act); let sel = null; try { sel = [act.selectionStart, act.selectionEnd]; } catch (e) {}
+  const frag = document.createDocumentFragment(); const vals = comp.renderVals();
+  for (const c of TPL.content.childNodes) build(c, vals, frag);
+  ROOT.replaceChildren(frag);
+  if (s && act !== document.body) { const again = [...ROOT.querySelectorAll(act.tagName)].find(e => sig(e) === s);
+    if (again) { again.focus(); try { if (sel && sel[0] != null) again.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+}
+render(); if (comp.componentDidMount) comp.componentDidMount();
+</script>
+</body>
+</html>
